@@ -1,36 +1,37 @@
+#include <string>
+using namespace std;
+
 class Solution {
+private:
+    bool isPalindrome(const string& s, int left, int right) {
+        while (left < right) {
+            if (s[left] != s[right]) {
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
 public:
     string longestPalindrome(string s) {
-        int maxi = 0;
-        string ans = "";
+        int n = static_cast<int>(s.size());
+        if (n == 0) return "";
 
-        for(int i = 0; i < s.size(); i++) {
-            for(int j = i; j < s.size(); j++) {
+        int bestStart = 0;
+        int bestLen = 1; // Har non-empty string mein kam se kam 1 length ka palindrome hota hai
 
-                int left = i;
-                int right = j;
-                bool palindrome = true;
-
-                while(left < right) {
-                    if(s[left] != s[right]) {
-                        palindrome = false;
-                        break;
-                    }
-                    left++;
-                    right--;
-                }
-
-                if(palindrome) {
-                    int len = j - i + 1;
-
-                    if(len > maxi) {
-                        maxi = len;
-                        ans = s.substr(i, len);
-                    }
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j < n; j++) {
+                int currLen = j - i + 1;
+                if (currLen > bestLen && isPalindrome(s, i, j)) {
+                    bestLen = currLen;
+                    bestStart = i;
                 }
             }
         }
 
-        return ans;
+        return s.substr(bestStart, bestLen);
     }
 };
