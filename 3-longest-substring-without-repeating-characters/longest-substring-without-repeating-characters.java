@@ -1,16 +1,20 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        int[] lastPos = new int[128]; // 0 means unseen; stores (index + 1)
-        int left = 0;
         int best = 0;
 
-        for (int right = 0; right < s.length(); right++) {
-            char ch = s.charAt(right);
-            if (lastPos[ch] > left) {
-                left = lastPos[ch];
+        for (int i = 0; i < s.length(); i++) {
+            boolean[] seen = new boolean[128]; //is away of declaring an array
+            int length = 0;
+
+            for (int j = i; j < s.length(); j++) {
+                char ch = s.charAt(j);
+                if (seen[ch]) {
+                    break;
+                }
+                seen[ch] = true;
+                length++;
+                best = Math.max(best, length);
             }
-            lastPos[ch] = right + 1;
-            best = Math.max(best, right - left + 1);
         }
 
         return best;
